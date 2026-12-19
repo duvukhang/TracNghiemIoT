@@ -1,0 +1,16 @@
+{
+  "name": "iot-trac-nghiem",
+  "version": "1.0.0",
+  "description": "Trang web làm trắc nghiệm IoT (240 câu hỏi CLO1–CLO5) kèm SQLite DB và giải thích chi tiết lỗi sai cho từng phương án.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "init-db": "node db/init.js",
+    "reset-db": "node db/init.js --reset-progress",
+    "export-static": "node db/export-static.js",
+    "build": "node db/export-static.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

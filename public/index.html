@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Trắc nghiệm IoT — 240 câu CLO1–CLO5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand" data-nav="dashboard" aria-label="Về trang tổng quan">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="7" y="7" width="10" height="10" rx="2" />
+            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>IoT Quiz</strong>
+          <small>240 câu</small>
+        </span>
+      </button>
+
+      <nav class="nav-tabs" aria-label="Điều hướng chính">
+        <button type="button" class="nav-tab is-active" data-nav="dashboard">Tổng quan</button>
+        <button type="button" class="nav-tab" data-nav="bank">Câu hỏi</button>
+        <button type="button" class="nav-tab" data-nav="history">Lịch sử</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="themeToggle" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện sáng tối">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" id="openCustomBtn">Tạo đề</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container" id="appRoot">
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Đang tải ngân hàng câu hỏi từ SQLite…</p>
+    </div>
+  </main>
+
+  <!-- Custom Quiz Setup Modal -->
+  <div class="modal-backdrop" id="customModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="customModalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 id="customModalTitle">Thiết lập phiên làm bài</h2>
+          <p class="muted-text">Chọn chế độ, phạm vi CLO và số lượng câu phù hợp mục tiêu ôn tập.</p>
+        </div>
+        <button type="button" class="icon-btn" id="closeCustomBtn" aria-label="Đóng">✕</button>
+      </div>
+
+      <form id="customQuizForm" class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Chế độ làm bài</label>
+          <div class="mode-grid">
+            <label class="mode-option">
+              <input type="radio" name="mode" value="practice" checked />
+              <span class="mode-box">
+                <strong>Luyện tập</strong>
+                <small>Chọn xong xem ngay giải thích lỗi sai &amp; mẹo nhớ</small>
+              </span>
+            </label>
+            <label class="mode-option">
+              <input type="radio" name="mode" value="exam" />
+              <span class="mode-box">
+                <strong>Thi thử</strong>
+                <small>Bấm giờ, đổi đáp án tự do, chấm điểm &amp; xem lỗi cuối bài</small>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="cloSelect">Phạm vi CLO</label>
+            <select id="cloSelect" name="cloFilter" class="form-control">
+              <option value="all">Tất cả (240 câu)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="topicSelect">Chủ đề</label>
+            <select id="topicSelect" name="topicFilter" class="form-control">
+              <option value="all">Tất cả chủ đề</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="countSelect">Số lượng câu</label>
+            <select id="countSelect" name="questionCount" class="form-control">
+              <option value="10">10 câu</option>
+              <option value="20" selected>20 câu</option>
+              <option value="30">30 câu</option>
+              <option value="40">40 câu</option>
+              <option value="60">60 câu</option>
+              <option value="240">Tất cả câu khớp lọc</option>
+            </select>
+          </div>
+          <div class="form-group" id="timerGroup" hidden>
+            <label class="form-label" for="timeLimitInput">Thời gian (phút)</label>
+            <input type="number" id="timeLimitInput" name="timeLimitMinutes" class="form-control" min="1" max="180" value="30" />
+          </div>
+          <div class="form-group" id="difficultyGroup">
+            <label class="form-label" for="difficultySelect">Mức độ</label>
+            <select id="difficultySelect" name="difficultyFilter" class="form-control">
+              <option value="all">Mọi mức độ</option>
+              <option value="easy">Cơ bản</option>
+              <option value="medium">Trung bình</option>
+              <option value="hard">Nâng cao</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <label class="switch-label">
+            <input type="checkbox" name="shuffleQuestions" checked />
+            <span>Trộn thứ tự câu hỏi</span>
+          </label>
+          <label class="switch-label">
+            <input type="checkbox" name="shuffleOptions" />
+            <span>Trộn thứ tự đáp án (A/B/C/D)</span>
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelCustomBtn">Hủy</button>
+          <button type="submit" class="btn btn-primary">Bắt đầu làm bài</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div class="modal-backdrop" id="confirmModal" hidden>
+    <div class="modal-card modal-sm" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="modal-header">
+        <h2 id="confirmTitle">Xác nhận</h2>
+        <button type="button" class="icon-btn" id="confirmCloseBtn" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage"></p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="confirmCancelBtn">Hủy</button>
+          <button type="button" class="btn btn-danger" id="confirmOkBtn">Xác nhận</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="./static-api.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
